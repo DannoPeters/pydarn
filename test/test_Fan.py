@@ -29,6 +29,11 @@ class TestFan_defaults:
         with warnings.catch_warnings(record=True):
             pydarn.Fan.plot_fan(data)
 
+    def test_fan_cmap_string(self):
+        """ """
+        with warnings.catch_warnings(record=True):
+            pydarn.Fan.plot_fan(data, cmap='viridis')
+
     def test_fov_series(self):
         """ """
         with warnings.catch_warnings(record=True):

@@ -49,7 +49,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import warnings
 
-from matplotlib import ticker, cm, colors, axes
+from matplotlib import ticker, cm, colors, axes, colormaps
 from typing import List
 
 # Third party libraries
@@ -289,7 +289,7 @@ class Fan:
                     'elv': PyDARNColormaps.PYDARN_INFERNO}
             cmap = cmap[parameter]
         else:
-            cmap = cm.get_cmap(cmap)
+            cmap = colormaps.get_cmap(cmap)
 
         # Set background to transparent - avoids carry over
         # does not interfere with the fov color if chosen
@@ -664,7 +664,7 @@ class Fan:
                     'elv': PyDARNColormaps.PYDARN_INFERNO}
             cmap = cmap[data_parameter]
         else:
-            cmap = cm.get_cmap(cmap)
+            cmap = colormaps.get_cmap(cmap)
 
         # Set background to transparent - avoids carry over
         # does not interfere with the fov color if chosen
