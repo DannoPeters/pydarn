@@ -14,6 +14,7 @@
 
 import datetime as dt
 import matplotlib.pyplot as plt
+import numpy as np
 import pytest
 import warnings
 
@@ -30,9 +31,27 @@ class TestFan_defaults:
             pydarn.Fan.plot_fan(data)
 
     def test_fan_cmap_string(self):
-        """ """
+        """Fan plot accepts a colour map name"""
         with warnings.catch_warnings(record=True):
             pydarn.Fan.plot_fan(data, cmap='viridis')
+
+    def test_fan_cmap_object(self):
+        """Fan plot accepts a Colormap object"""
+        with warnings.catch_warnings(record=True):
+            pydarn.Fan.plot_fan(data, cmap=plt.get_cmap('rainbow'))
+
+    def test_fan_input_cmap(self):
+        """plot_fan_input accepts a colour map name"""
+        beams = pydarn.SuperDARNRadars.radars[pydarn.RadarID.SAS].\
+            hardware_info.beams
+        data_array = np.full((75, beams), np.nan)
+        data_array[10:20, 7] = 100.0
+        with warnings.catch_warnings(record=True):
+            pydarn.Fan.plot_fan_input(data_array=data_array,
+                                      data_datetime=dt.datetime(2020, 4, 4,
+                                                                6, 2),
+                                      stid=pydarn.RadarID.SAS,
+                                      cmap='viridis')
 
     def test_fov_series(self):
         """ """
